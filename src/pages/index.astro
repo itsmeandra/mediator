@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/dm-sans';
-import '../styles/main.css';
+import "@fontsource-variable/dm-sans";
+import "../styles/main.css";
 import {
   ArrowUpRight,
   ArrowLeft,
@@ -15,23 +15,25 @@ import {
   Pause,
   Play,
   Check,
-} from '@lucide/astro';
-import Burst from '../components/Burst.astro';
-import Brand from '../components/Brand.astro';
-import WhatsApp from '../components/WhatsApp.astro';
-import Contact from '../components/Contact.astro';
-import { bisnis, demoEmail, demoHP, nomor, kontak } from '../config';
-import { layanan, proses, faq } from '../data';
+} from "@lucide/astro";
+import Burst from "../components/Burst.astro";
+import Brand from "../components/Brand.astro";
+import WhatsApp from "../components/WhatsApp.astro";
+import Contact from "../components/Contact.astro";
+import { bisnis, demoEmail, demoHP, nomor, kontak } from "../config";
+import { layanan, proses, faq } from "../data";
 
 const { whatsapp, email } = kontak();
 
 const links = [
-  ['beranda', 'Beranda'],
-  ['tentang', 'Tentang Kami'],
-  ['layanan', 'Layanan'],
-  ['cara-kerja', 'Cara Kerja'],
-  ['faq', 'FAQ'],
+  ["beranda", "Beranda"],
+  ["tentang", "Tentang Kami"],
+  ["layanan", "Layanan"],
+  ["cara-kerja", "Cara Kerja"],
+  ["faq", "FAQ"],
 ];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <!doctype html>
@@ -44,10 +46,10 @@ const links = [
       name="description"
       content={
         bisnis.nama +
-        ' mempertemukan pembeli dan penjual kapal, tanah, rumah, barang pabrik dan konstruksi. Konsultasikan transaksi Anda melalui WhatsApp atau email.'
+        " mempertemukan pembeli dan penjual kapal, tanah, rumah, barang pabrik dan konstruksi. Konsultasikan transaksi Anda melalui WhatsApp atau email."
       }
     />
-    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${base}/logo.svg`} type="image/svg+xml" />
     <title>{bisnis.nama} | Jasa Mediator Pembeli dan Penjual</title>
   </head>
   <body>
@@ -61,18 +63,30 @@ const links = [
           <a class="btn header-cta" href="#kontak">
             Hubungi Kami
           </a>
-          <a class="btn outline header-email" href={email} aria-label="Kirim Email">
+          <a
+            class="btn outline header-email"
+            href={email}
+            aria-label="Kirim Email"
+          >
             <Mail size={18} />
             <span>Kirim Email</span>
           </a>
         </div>
-        <button class="toggle" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+        <button
+          class="toggle"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Buka menu"
+        >
           <Menu />
           <X />
         </button>
         <nav id="nav" aria-label="Menu utama">
           {links.map(([id, label]) => (
-            <a href={'#' + id} aria-current={id === 'beranda' ? 'location' : undefined}>
+            <a
+              href={"#" + id}
+              aria-current={id === "beranda" ? "location" : undefined}
+            >
               {label}
             </a>
           ))}
@@ -83,12 +97,12 @@ const links = [
       <section id="beranda" class="hero" aria-label="Mediasi jual beli">
         <div class="backdrop" aria-hidden="true">
           {layanan.map(({ id }, i) => (
-            <div class:list={['slide', { active: !i }]} data-service={id}>
+            <div class:list={["slide", { active: !i }]} data-service={id}>
               <img
-                src={'/images/hero/' + id + '.webp'}
+                src={`${base}/images/hero/${id}.webp`}
                 alt=""
                 decoding="sync"
-                fetchpriority={i ? 'low' : 'high'}
+                fetchpriority={i ? "low" : "high"}
               />
             </div>
           ))}
@@ -100,16 +114,26 @@ const links = [
               <br /> untuk Transaksi Anda
             </h1>
             <p class="lead">
-              Kami mempertemukan pembeli dan penjual serta mendampingi negosiasi hingga tercapai
-              kesepakatan.
+              Kami mempertemukan pembeli dan penjual serta mendampingi negosiasi
+              hingga tercapai kesepakatan.
             </p>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="btn primary">
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn primary"
+            >
               <ArrowRight size={19} /> Konsultasi WhatsApp
             </a>
           </div>
           <div class="hero-links">
             <a class="glass route" href="#cara-kerja">
-              <img src="/images/mediasi.webp" alt="" width="112" height="112" />
+              <img
+                src={`${base}/images/mediasi.webp`}
+                alt=""
+                width="112"
+                height="112"
+              />
               <div>
                 <strong>Proses Mediasi</strong>
                 <p>Kenali tiga langkah menuju kesepakatan.</p>
@@ -117,8 +141,13 @@ const links = [
             </a>
             <a class="glass people" href={email}>
               <div class="faces" aria-hidden="true">
-                {['pembeli', 'penjual', 'mitra'].map((person) => (
-                  <img src={'/images/' + person + '.webp'} width="32" height="32" alt="" />
+                {["pembeli", "penjual", "mitra"].map((person) => (
+                  <img
+                    src={`${base}/images/${person}.webp`}
+                    width="32"
+                    height="32"
+                    alt=""
+                  />
                 ))}
                 <span>
                   <ArrowUpRight size={17} />
@@ -155,9 +184,9 @@ const links = [
           <p class="eyebrow">Tentang kami</p>
           <h2>Mitra Mediasi Jual Beli</h2>
           <p>
-            Punya aset untuk dijual atau sedang mencari penawaran yang sesuai? Kami membantu Anda
-            menemukan calon mitra, membandingkan penawaran, dan membicarakan harga serta syarat
-            transaksi.
+            Punya aset untuk dijual atau sedang mencari penawaran yang sesuai?
+            Kami membantu Anda menemukan calon mitra, membandingkan penawaran,
+            dan membicarakan harga serta syarat transaksi.
           </p>
           <div class="assurances">
             <span>
@@ -175,7 +204,7 @@ const links = [
         </div>
         <div class="about-visual">
           <img
-            src="/images/inspeksi.webp"
+            src={`${base}/images/inspeksi.webp`}
             alt="Pengawas proyek membawa gambar kerja di pelabuhan"
             width="620"
             height="620"
@@ -184,7 +213,10 @@ const links = [
             <div>
               <strong>0{layanan.length}</strong> Bidang layanan
             </div>
-            <p>Pelayaran, pertanahan, perumahan, serta barang pabrik dan konstruksi.</p>
+            <p>
+              Pelayaran, pertanahan, perumahan, serta barang pabrik dan
+              konstruksi.
+            </p>
           </a>
           <a class="fact steps" href="#cara-kerja">
             <div>
@@ -199,12 +231,24 @@ const links = [
         <p class="eyebrow">Layanan</p>
         <div class="service-heading">
           <h2>Bidang Layanan Kami</h2>
-          <p>Pilih bidang untuk melihat cara kami membantu dan hal yang perlu Anda siapkan.</p>
+          <p>
+            Pilih bidang untuk melihat cara kami membantu dan hal yang perlu
+            Anda siapkan.
+          </p>
         </div>
         <div class="tiles">
           {layanan.map(({ id, nama }) => (
-            <button class="tile" data-detail={id} aria-label={'Lihat layanan ' + nama}>
-              <img src={'/images/' + id + '.webp'} alt="" width="830" height="464" />
+            <button
+              class="tile"
+              data-detail={id}
+              aria-label={"Lihat layanan " + nama}
+            >
+              <img
+                src={`${base}/images/${id}.webp`}
+                alt=""
+                width="830"
+                height="464"
+              />
               <span class="tile-label">{nama}</span>
               <span class="notch">
                 <span class="circle">
@@ -214,7 +258,12 @@ const links = [
             </button>
           ))}
         </div>
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="btn primary">
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn primary"
+        >
           <ArrowRight size={18} /> Diskusikan Kebutuhan Anda
         </a>
       </section>
@@ -256,23 +305,23 @@ const links = [
             <p class="eyebrow">Hubungi kami</p>
             <h2>Ingin Membeli atau Menjual?</h2>
             <p>
-              Sampaikan kebutuhan Anda agar kami bisa membantu mencari pembeli atau penjual yang
-              sesuai.
+              Sampaikan kebutuhan Anda agar kami bisa membantu mencari pembeli
+              atau penjual yang sesuai.
             </p>
             <Contact label="Mulai Konsultasi" />
           </div>
           <div class="addresses">
-            <a href={demoHP ? whatsapp : 'tel:+' + nomor}>
+            <a href={demoHP ? whatsapp : "tel:+" + nomor}>
               <Phone />
               <div>
-                <small>Telepon &amp; WhatsApp{demoHP && ' (contoh)'}</small>
+                <small>Telepon &amp; WhatsApp{demoHP && " (contoh)"}</small>
                 {bisnis.telepon}
               </div>
             </a>
             <a href={email}>
               <Mail />
               <div>
-                <small>Email{demoEmail && ' (contoh)'}</small>
+                <small>Email{demoEmail && " (contoh)"}</small>
                 {bisnis.email}
               </div>
             </a>
@@ -298,21 +347,27 @@ const links = [
       rel="noopener noreferrer"
       aria-label={
         demoHP
-          ? 'Buka WhatsApp dan pilih penerima (mode contoh)'
-          : 'Chat dengan ' + bisnis.nama + ' di WhatsApp'
+          ? "Buka WhatsApp dan pilih penerima (mode contoh)"
+          : "Chat dengan " + bisnis.nama + " di WhatsApp"
       }
     >
       <WhatsApp />
-      <span aria-hidden="true">{demoHP ? 'Pilih penerima di WhatsApp' : 'Chat via WhatsApp'}</span>
+      <span aria-hidden="true">
+        {demoHP ? "Pilih penerima di WhatsApp" : "Chat via WhatsApp"}
+      </span>
     </a>
     {layanan.map(({ id, nama, deskripsi, persiapan }) => (
-      <dialog class="detail" id={'detail-' + id} aria-labelledby={'title-' + id}>
+      <dialog
+        class="detail"
+        id={"detail-" + id}
+        aria-labelledby={"title-" + id}
+      >
         <button class="circle close" aria-label="Tutup">
           <X />
         </button>
-        <img src={'/images/' + id + '.webp'} alt="" class="cover" />
+        <img src={`${base}/images/${id}.webp`} alt="" class="cover" />
         <div class="pad">
-          <h2 id={'title-' + id}>{nama}</h2>
+          <h2 id={"title-" + id}>{nama}</h2>
           <p>{deskripsi}</p>
           <h3>Yang perlu disiapkan</h3>
           <ul>
@@ -328,38 +383,45 @@ const links = [
       </dialog>
     ))}
     <script>
-      import '../carousel';
-      const header = document.querySelector('header')!;
-      const toggle = header.querySelector<HTMLButtonElement>('.toggle')!;
-      const nav = header.querySelector('nav')!;
-      const mobile = window.matchMedia('(max-width: 920px)');
+      import "../carousel";
+      const header = document.querySelector("header")!;
+      const toggle = header.querySelector<HTMLButtonElement>(".toggle")!;
+      const nav = header.querySelector("nav")!;
+      const mobile = window.matchMedia("(max-width: 920px)");
 
       function menu(open: boolean) {
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-        nav.classList.toggle('open', open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+        nav.classList.toggle("open", open);
       }
 
-      toggle.onclick = () => menu(!nav.classList.contains('open'));
-      mobile.addEventListener('change', () => menu(false));
-      document.addEventListener('click', (e) => {
-        if (nav.classList.contains('open') && !toggle.contains(e.target as Node)) menu(false);
+      toggle.onclick = () => menu(!nav.classList.contains("open"));
+      mobile.addEventListener("change", () => menu(false));
+      document.addEventListener("click", (e) => {
+        if (
+          nav.classList.contains("open") &&
+          !toggle.contains(e.target as Node)
+        )
+          menu(false);
       });
-      header.addEventListener('focusout', (e) => {
-        if (e.relatedTarget && !header.contains(e.relatedTarget as Node)) menu(false);
+      header.addEventListener("focusout", (e) => {
+        if (e.relatedTarget && !header.contains(e.relatedTarget as Node))
+          menu(false);
       });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('open')) {
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList.contains("open")) {
           menu(false);
           toggle.focus();
         }
       });
 
       const links = [
-        ...nav.querySelectorAll('a'),
-        header.querySelector<HTMLAnchorElement>('.header-cta')!,
+        ...nav.querySelectorAll("a"),
+        header.querySelector<HTMLAnchorElement>(".header-cta")!,
       ];
-      const sections = links.map((link) => document.querySelector<HTMLElement>(link.hash)!);
+      const sections = links.map((link) =>
+        document.querySelector<HTMLElement>(link.hash)!,
+      );
       let currentLink = links[0];
 
       function updateHeader() {
@@ -369,33 +431,41 @@ const links = [
           if (section.getBoundingClientRect().top <= marker) active = i;
         });
         // The last sections may share the same scroll position on tall screens.
-        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        if (
+          window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2
+        ) {
           const chosen = links.findIndex((link) => link.hash === location.hash);
           active =
             chosen >= 0 && sections[chosen].getBoundingClientRect().top >= 0
               ? chosen
               : links.length - 1;
         }
-        header.classList.toggle('scrolled', window.scrollY > 12);
+        header.classList.toggle("scrolled", window.scrollY > 12);
         if (currentLink !== links[active]) {
-          currentLink.removeAttribute('aria-current');
+          currentLink.removeAttribute("aria-current");
           currentLink = links[active];
-          currentLink.setAttribute('aria-current', 'location');
+          currentLink.setAttribute("aria-current", "location");
         }
       }
-      window.addEventListener('scroll', updateHeader, { passive: true });
-      window.addEventListener('resize', updateHeader);
-      window.addEventListener('hashchange', updateHeader);
-      window.addEventListener('pageshow', updateHeader);
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      window.addEventListener("resize", updateHeader);
+      window.addEventListener("hashchange", updateHeader);
+      window.addEventListener("pageshow", updateHeader);
       updateHeader();
 
-      document.querySelectorAll<HTMLButtonElement>('[data-detail]').forEach((b) => {
-        b.onclick = () =>
-          document.querySelector<HTMLDialogElement>('#detail-' + b.dataset.detail)!.showModal();
-      });
-      document.querySelectorAll('dialog').forEach((dialog) => {
-        dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
-        dialog.addEventListener('click', (e) => {
+      document
+        .querySelectorAll<HTMLButtonElement>("[data-detail]")
+        .forEach((b) => {
+          b.onclick = () =>
+            document
+              .querySelector<HTMLDialogElement>("#detail-" + b.dataset.detail)!
+              .showModal();
+        });
+      document.querySelectorAll("dialog").forEach((dialog) => {
+        dialog.querySelector<HTMLButtonElement>(".close")!.onclick = () =>
+          dialog.close();
+        dialog.addEventListener("click", (e) => {
           if (e.target !== dialog) return;
           const r = dialog.getBoundingClientRect();
           if (
