@@ -1,8 +1,10 @@
 ---
-import { bisnis } from '../config';
+import { bisnis } from "../config";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<a href="#beranda" class="brand" aria-label={bisnis.nama + ' — Beranda'}>
-  <img src="/logo.svg" width="36" height="36" alt="" />
+<a href="#beranda" class="brand" aria-label={bisnis.nama + " — Beranda"}>
+  <img src={`${base}/logo.svg`} width="36" height="36" alt="" />
   {bisnis.nama}
 </a>
