@@ -1,0 +1,21 @@
+---
+import { Mail } from '@lucide/astro';
+import WhatsApp from './WhatsApp.astro';
+import { kontak } from '../config';
+
+interface Props {
+  label: string;
+  bidang?: string;
+}
+const { label, bidang } = Astro.props;
+const { whatsapp, email } = kontak(bidang);
+---
+
+<div class="actions">
+  <a class="btn primary" href={whatsapp} target="_blank" rel="noopener noreferrer">
+    <WhatsApp /> {label}
+  </a>
+  <a class="btn outline" href={email}>
+    <Mail size={21} /> Kirim Email
+  </a>
+</div>
